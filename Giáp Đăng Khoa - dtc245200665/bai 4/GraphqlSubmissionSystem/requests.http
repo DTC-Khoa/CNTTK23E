@@ -1,0 +1,51 @@
+GET http://localhost:5000/
+
+POST http://localhost:5000/graphql
+Content-Type: application/json
+
+{
+  "query": "query { assignments { id title isOpen } }"
+}
+
+POST http://localhost:5000/graphql
+Content-Type: application/json
+
+{
+  "query": "query { assignments { id title dueDate maxPoints submissionCount } }"
+}
+
+POST http://localhost:5000/graphql
+Content-Type: application/json
+
+{
+  "query": "query { assignments { id score } }"
+}
+
+POST http://localhost:5000/graphql
+Content-Type: application/json
+
+{
+  "query": ""
+}
+
+POST http://localhost:5000/graphql
+Content-Type: application/json
+
+{
+  "query": "query { assignments { Title } }"
+}
+
+POST http://localhost:5000/graphql
+Content-Type: application/json
+
+{
+  "query": "query { assignments { id id title } }"
+}
+
+POST http://localhost:5000/graphql
+
+{
+  "query": "query { assignments { id } }"
+}
+
+GET http://localhost:5000/api/assignments
