@@ -43,29 +43,29 @@ consumer.ReceivedAsync += async (_, ea) =>
     try
     {
         job = JsonSerializer.Deserialize<GradingJobMessage>(rawJson);
-        if (job is null)
+        if (job is null || string.IsNullOrWhiteSpace(job.StudentId) || string.IsNullOrWhiteSpace(job.AnswerText))
         {
-            Console.WriteLine($"[{workerName}] Thong diep rong/khong hop le -> nack requeue=false");
+            Console.WriteLine($"[{workerName}] Thong diep rong/thieu du lieu -> nack requeue=false");
             await channel.BasicNackAsync(ea.DeliveryTag, multiple: false, requeue: false);
             return;
         }
 
         if (workerRole.Equals("Notification", StringComparison.OrdinalIgnoreCase))
         {
-            Console.WriteLine($"[{workerName}] Ghi nhat ky: submission {job.SubmissionId} cua {job.StudentId}");
+            Console.WriteLine($"[Notification] Ghi nhat ky: submission {job.SubmissionId} cua {job.StudentId} (priority={job.Priority})");
             await Task.Delay(TimeSpan.FromMilliseconds(300));
             await channel.BasicAckAsync(ea.DeliveryTag, multiple: false);
             return;
         }
 
         var redeliveredText = ea.Redelivered ? " GIAO LAI," : string.Empty;
-        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{workerName}] Nhan #{job.SubmissionId},{redeliveredText} cham {delaySeconds}s...");
+        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{workerName}] Nhan #{job.SubmissionId} (priority={job.Priority}),{redeliveredText} cham {delaySeconds}s...");
 
         var score = Grade(job.AnswerText);
         await Task.Delay(TimeSpan.FromSeconds(delaySeconds));
 
         var count = Interlocked.Increment(ref totalDone);
-        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{workerName}] Da cham submission {job.SubmissionId}: score={score}, student={job.StudentId} (tong {count})");
+        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{workerName}] Da cham submission {job.SubmissionId}: score={score}, student={job.StudentId}, priority={job.Priority} (tong {count})");
 
         await channel.BasicAckAsync(ea.DeliveryTag, multiple: false);
     }
