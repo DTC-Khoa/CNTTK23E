@@ -1,0 +1,81 @@
+@baseUrl = http://localhost:5000
+
+### Ca 1: GET / - Kiem tra Submission.Api hoat dong
+# Mong doi: 200 OK, tra ve thong tin service, status = "ok" va queue = "edusubmit.grading.jobs"
+GET {{baseUrl}}/
+
+### Ca 2: POST /api/submissions - Nop bai hop le (Priority mac dinh = 1)
+# Mong doi: 202 Accepted, co header Location: /api/submissions/{id}, status = "Processing", statusUrl
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "SV001",
+  "answerText": "Day la bai nop hop le du 40 ky tu de cham diem 8."
+}
+
+### Ca 3: GET /api/submissions/{submissionId} - Kiem tra trang thai bai nop hop le
+# Mong doi: 200 OK, {"submissionId":1001,"status":"Processing"}
+# Ghi chu: thay 1001 bang submissionId nhan duoc tu Ca 2 neu can
+GET {{baseUrl}}/api/submissions/1001
+
+### Ca 4: GET /api/submissions/9999 - Tra cuu submission khong ton tai
+# Mong doi: 404 Not Found
+GET {{baseUrl}}/api/submissions/9999
+
+### Ca 5: POST /api/submissions - Thieu answerText
+# Mong doi (sau khi bo sung kiem tra BT1): 400 Bad Request {"error":"studentId va answerText la bat buoc."}
+# Ghi chu ket qua thuc te truoc BT1 (PT1.png): API tra 202 Accepted, dua vao queue, Grading.Worker gap NullReferenceException truoc ACK -> Unacked = 1 ket mai.
+# Ghi chu ket qua thuc te sau BT1 (PT2.png): API chan ngay cua vao va tra 400 Bad Request, khong day vao hang doi.
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "SV001"
+}
+
+### Ca 6: POST /api/submissions - JSON sai dinh dang
+# Mong doi: 400 Bad Request (Minimal API tu choi khi doc body, khong vao hang doi)
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{ abc
+
+### Ca 7: POST /api/submissions - Priority = 3 (khan, hop le trong 1..3)
+# Mong doi: 202 Accepted, Grading.Worker nhan job va in "(priority=3)" trong log
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "SV002",
+  "answerText": "Bai tap hop le uu tien khan",
+  "priority": 3
+}
+
+### Ca 8: POST /api/submissions - Priority = 9 (ngoai pham vi 1..3)
+# Mong doi: 400 Bad Request {"error":"priority chi nhan 1 (thuong), 2 (cao), 3 (khan)."}
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "SV002",
+  "answerText": "Bai tap co priority khong hop le",
+  "priority": 9
+}
+
+### Ca 9: Thu nghiem khi RabbitMQ khong hoat dong (PT3a & PT3b)
+# Mong doi khi tat RabbitMQ (docker stop edusubmit-rabbitmq): HTTP 500 InternalServerError (BrokerUnreachableException - SocketException 10061, khong ket noi duoc toi 127.0.0.1:5672).
+# Mong doi khi tam dung RabbitMQ (docker pause edusubmit-rabbitmq): Request treo va het gio cho (Timeout) vi broker khong phan hoi AMQP handshake/publish.
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "SV003",
+  "answerText": "Kiem thu gui bai khi RabbitMQ tat hoac bi tam dung",
+  "priority": 1
+}
