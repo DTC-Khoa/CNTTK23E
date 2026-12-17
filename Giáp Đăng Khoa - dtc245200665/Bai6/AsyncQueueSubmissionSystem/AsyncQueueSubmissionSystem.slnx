@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Grading.Worker/Grading.Worker.csproj" />
+    <Project Path="src/Submission.Api/Submission.Api.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/AsyncQueueSubmissionSystem/" />
+  <Folder Name="/AsyncQueueSubmissionSystem/src/">
+    <Project Path="AsyncQueueSubmissionSystem/src/Grading.Worker/Grading.Worker.csproj" />
+    <Project Path="AsyncQueueSubmissionSystem/src/Submission.Api/Submission.Api.csproj" />
+  </Folder>
+  <Folder Name="/TaskQueueDemo/" />
+  <Folder Name="/TaskQueueDemo/src/">
+    <Project Path="TaskQueueDemo/src/MessageSender/MessageSender.csproj" />
+    <Project Path="TaskQueueDemo/src/TaskProcessor/TaskProcessor.csproj" />
+  </Folder>
+</Solution>
