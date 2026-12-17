@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MessageSender/MessageSender.csproj" />
+    <Project Path="src/TaskProcessor/TaskProcessor.csproj" />
+  </Folder>
+</Solution>
