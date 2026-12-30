@@ -1,0 +1,41 @@
+﻿@submission = http://localhost:5200
+@notification = http://localhost:5300
+@id = 66501
+
+### E1 - Submission.Api is alive (200)
+GET {{submission}}/
+
+### E2 - Notification.Api is alive (200)
+GET {{notification}}/
+
+### E3 - Submit assignment (202 Accepted)
+POST {{submission}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "DTC245200665",
+  "answerText": "Pub/sub giup worker phat su kien ma khong can biet dich vu nao se nhan."
+}
+
+### E4 - Check submission status (Processing or Graded)
+GET {{submission}}/api/submissions/{{id}}
+
+### E5 - Check notification (404 until grading event is received, then 200)
+GET {{notification}}/api/submissions/{{id}}/notifications
+
+### E6 - Unknown submission (404)
+GET {{submission}}/api/submissions/999999
+
+### E7 - Invalid submission body (400)
+POST {{submission}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "DTC245200665",
+  "answerText": ""
+}
+
+### E8 - SignalR negotiate (200 with connectionId and availableTransports)
+POST {{notification}}/hubs/submissions/negotiate?negotiateVersion=1
