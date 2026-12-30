@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option csharp_namespace = "BookTransfer";
+
+package booktransfer;
+
+service TransferService {
+  rpc TransferBooks (TransferBooksRequest) returns (TransferBooksReply);
+}
+
+message TransferBooksRequest {
+  string book_title = 1;
+  int32 quantity = 2;
+}
+
+message TransferBooksReply {
+  string ticket_id = 1;
+}
