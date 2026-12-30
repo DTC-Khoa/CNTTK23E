@@ -1,0 +1,26 @@
+services:
+  backendworker:
+    build:
+      context: .
+      dockerfile: src/BackendWorker/Dockerfile
+    image: opsdemo-backendworker:local
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+    ports:
+      - "8080:8080"
+    init: true
+    stop_grace_period: 20s
+  webapi:
+    build:
+      context: .
+      dockerfile: src/WebApi/Dockerfile
+    image: opsdemo-webapi:local
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:5100
+      BackendWorker__BaseUrl: http://backendworker:8080
+    ports:
+      - "5100:5100"
+    depends_on:
+      - backendworker
+    init: true
+    stop_grace_period: 20s

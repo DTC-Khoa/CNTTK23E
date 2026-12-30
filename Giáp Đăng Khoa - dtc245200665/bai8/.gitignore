@@ -1,0 +1,4 @@
+﻿**/bin/
+**/obj/
+.shot-profile-*/
+.chrome-headless-profile/

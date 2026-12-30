@@ -1,0 +1,7 @@
+﻿<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra Idempotency-Key</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f8;color:#132238;font:18px 'Segoe UI',Arial;padding:42px}.card{width:1390px;margin:auto;background:#fff;border:1px solid #dce5ef;border-radius:22px;padding:42px 50px;box-shadow:0 14px 40px #17324d18}.tag{font-size:14px;letter-spacing:2px;color:#53677e;font-weight:700}.title{font-size:36px;margin:10px 0}.sub{color:#61738a;font-size:17px;margin-bottom:25px}.content{border:1px solid #dce5ef;border-radius:15px;padding:24px;background:#fbfdff;min-height:400px}.term{background:#101a2a;color:#dce8f5;border-radius:13px;padding:22px 24px;white-space:pre-wrap;font:16px/1.65 Consolas,monospace}.rows{display:grid;grid-template-columns:1fr auto;gap:17px 24px;font-size:20px}.ok{font-family:Consolas,monospace;color:#0e7b4c;font-weight:700}.footer{margin-top:20px;color:#8290a3;font-size:14px;text-align:right}</style><body><main class="card"><div class="tag">BÀI 8 · OPSDEMO · MSSV dtc245200665</div><div class="title">Kiểm tra Idempotency-Key</div><div class="sub">Gửi cùng một khóa hai lần; chỉ tạo một job</div><section class="content"><pre class="term">POST /api/jobs
+Idempotency-Key: bai8-allshots-01
+
+Lần 1 trả job ID: bai8-allshots-01
+Lần 2 trả job ID: bai8-allshots-01
+Hai ID giống nhau: True
+Số job lưu với kh&#243;a đ&#243;: 1</pre></section><div class="footer">Ảnh bằng chứng từ lần chạy kiểm thử cục bộ</div></main></body></html>
