@@ -1,0 +1,41 @@
+@base = http://localhost:5100
+
+### WebApi liveness
+GET {{base}}/health
+
+### WebApi readiness (checks BackendWorker)
+GET {{base}}/health/ready
+
+### Student ID and service status
+GET {{base}}/api/status
+
+### Call the worker through WebApi
+GET {{base}}/api/work
+
+### Create a job; repeat this request with the same key to see idempotency
+POST {{base}}/api/jobs
+Content-Type: application/json
+Idempotency-Key: demo-job-001
+
+{
+  "name": "demo task"
+}
+
+### List worker tasks through WebApi
+GET {{base}}/api/tasks
+
+### Turn on transient failures, then retry POST above
+POST http://localhost:8080/admin/fault
+Content-Type: application/json
+
+{
+  "mode": "fail"
+}
+
+### Restore normal behavior
+POST http://localhost:8080/admin/fault
+Content-Type: application/json
+
+{
+  "mode": "normal"
+}
